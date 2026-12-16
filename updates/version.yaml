@@ -6,3 +6,4 @@
 1.3.0: "Framing by subdomains or allowed sites; per-feature Permissions-Policy settings."
 1.4.0: "Switches for inline event handlers and Winter AJAX callbacks."
 1.5.0: "Publishes the nonce through Laravel's Vite::cspNonce()."
+1.5.1: "Show the services list in three columns."

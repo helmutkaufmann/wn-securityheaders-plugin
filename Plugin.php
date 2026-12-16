@@ -59,6 +59,9 @@ class Plugin extends PluginBase
             if ($widget->isNested) {
                 return;
             }
+            if ($widget->model instanceof Settings) {
+                $widget->getController()->addCss('/plugins/mercator/securityheaders/assets/css/settings.css');
+            }
             if ($widget->model instanceof \Cms\Classes\Page) {
                 $widget->addFields(PageOverride::fields('settings'), 'secondary');
             } elseif (class_exists(\Winter\Pages\Classes\Page::class) && $widget->model instanceof \Winter\Pages\Classes\Page) {

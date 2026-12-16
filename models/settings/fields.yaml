@@ -5,6 +5,7 @@ tabs:
             label: mercator.securityheaders::lang.settings.services
             comment: mercator.securityheaders::lang.settings.services_comment
             type: checkboxlist
+            cssClass: securityheaders-columns
             quickselect: false
         own_services:
             tab: mercator.securityheaders::lang.settings.tab_csp

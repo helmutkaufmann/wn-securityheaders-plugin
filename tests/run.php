@@ -52,7 +52,7 @@ ok(str_contains((string)$h->get($ro), "'nonce-"), 'default is report-only with n
 ok(!$h->has('Content-Security-Policy') && !$h->has('Strict-Transport-Security'), 'no enforced CSP, no HSTS');
 ok(send()->get($ro) !== send()->get($ro), 'nonce changes per request');
 config(['cms.backendUri' => 'somewhere-else']);
-ok(!send('/somewhere-else/cms')->has('X-Frame-Options'), 'configured backend path excluded');
+ok(!send('/somewhere-else/cms')->has($ro) && !send('/somewhere-else/cms')->has('Permissions-Policy'), 'configured backend path gets no CSP or Permissions-Policy');
 ok(send('/meradmin')->has('X-Frame-Options'), 'meradmin not hardcoded');
 ok(!send('/', [], 'application/json')->has('X-Frame-Options'), 'non-HTML gets no HTML headers');
 $h = send('/', ['securityFraming' => 'deny', 'securityCsp' => 'frame-src https://example.org']);
@@ -156,6 +156,26 @@ ok(str_contains($p, "script-src-attr 'unsafe-inline'") && !str_contains($p, 'uns
 preg_match('/script-src [^;]*/', $p, $mm); ok(!str_contains($mm[0], 'unsafe-inline') && str_contains($mm[0], 'nonce-'), 'script tags still need the nonce');
 S::set('allow_eval', true);
 preg_match('/script-src [^;]*/', send()->get($ro), $mm); ok(str_contains($mm[0], "'unsafe-eval'"), 'eval on');
+echo "--- backend headers, COOP, noindex\n";
+config(['cms.backendUri' => 'somewhere-else']);
+S::set('framing', 'any');
+$h = send('/somewhere-else');
+ok($h->get('X-Frame-Options') === 'SAMEORIGIN', 'backend: framing protected, whatever the site setting');
+ok($h->get('X-Content-Type-Options') === 'nosniff' && $h->get('Referrer-Policy') === 'strict-origin-when-cross-origin', 'backend: nosniff and referrer policy');
+ok(!$h->has('Cross-Origin-Opener-Policy') && !$h->has('Content-Security-Policy') && !$h->has($ro), 'backend: nothing else');
+ok(!send('/somewhere-else', [], 'application/json')->has('X-Frame-Options'), 'backend: non-HTML gets no frame header');
+S::set('backend_headers', false);
+ok(!send('/somewhere-else')->has('X-Frame-Options'), 'backend headers can be switched off');
+S::set('backend_headers', true); S::set('framing', 'sameorigin');
+ok(send()->get('Cross-Origin-Opener-Policy') === 'same-origin-allow-popups', 'COOP default');
+S::set('coop', 'same-origin');
+ok(send()->get('Cross-Origin-Opener-Policy') === 'same-origin', 'COOP strict');
+S::set('coop', 'unsafe-none');
+ok(!send()->has('Cross-Origin-Opener-Policy'), 'COOP off');
+ok(!send()->has('X-Robots-Tag') && !send('/', ['securityNoindex' => '0'])->has('X-Robots-Tag'), 'pages are indexable by default');
+ok(send('/', ['securityNoindex' => '1'])->get('X-Robots-Tag') === 'noindex, nofollow', 'noindex per page');
+ok(P::guard(['securityNoindex' => '1'], [], false, 'presets') === ['securityNoindex' => '1'], 'editor may hide a page in presets mode');
+ok(P::guard(['securityNoindex' => '1'], [], false, 'admins') === [], 'editor may not in admins mode');
 echo "--- Laravel Vite nonce\n";
 use Illuminate\Support\Facades\Vite;
 $run = function ($path = '/') {

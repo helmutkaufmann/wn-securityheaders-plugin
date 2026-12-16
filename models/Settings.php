@@ -23,6 +23,8 @@ class Settings extends Model
             $this->{Permissions::field($feature)} = $default;
         }
         $this->framing = 'sameorigin';
+        $this->coop = 'same-origin-allow-popups';
+        $this->backend_headers = true;
         $this->csp_mode = 'report';
         $this->script_mode = 'auto';
         $this->allow_event_handlers = false;

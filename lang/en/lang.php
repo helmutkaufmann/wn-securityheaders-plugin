@@ -1,6 +1,12 @@
 <?php return [
     'plugin' => ['name' => 'Security Headers', 'description' => 'HTTP security headers and Content Security Policy', 'permission' => 'Manage security headers'],
     'settings' => [
+        'coop_popups' => 'On, popups allowed (recommended)',
+        'coop_strict' => 'Strict, also isolate popups',
+        'coop_off' => 'Off',
+        'coop_comment' => 'Stops another website from reaching into the browser window of yours when one opened the other. Keep the recommended value. "Strict" can break logins or payments that open in a popup.',
+        'backend_headers' => 'Protect the backend',
+        'backend_headers_comment' => 'Adds the basic headers to your administration area, above all so that no other website can show it in a frame and trick you into clicking something while signed in. Leave this on.',
         'services_comment' => 'Does your site use any of these? Tick them, otherwise the browser may block them once you enforce. Not sure? Leave them unticked and look at "CSP violations" after a few days.',
         'own_services_comment' => 'For tools you run yourself, such as Matomo or Umami. Enter only the address of the server, one per line, e.g. analytics.example.com. It is then allowed to deliver scripts and images and to receive data.',
         'csp_mode_comment' => 'The Content Security Policy tells the browser what your site may load. Start with "Report only": nothing is blocked, but you see what would be. Switch to "Enforce" once the violation list shows nothing you need.',
@@ -29,6 +35,8 @@
         'hsts_comment' => 'Read-only. HSTS is configured on the web server; this plugin never sets it.',
     ],
     'page' => [
+        'noindex' => 'Hide from search engines',
+        'noindex_comment' => 'Asks Google and others not to list this page, for example a gallery you only share by link. It does not protect the page: anyone with the address can still open it.',
         'preset_comment' => 'Does this page show something from another service, such as a video or a map? Pick it here. It applies to this page only.',
         'csp_comment' => 'Usually left empty. Allows one more address on this page only. One rule per line, e.g. frame-src https://www.youtube.com. Invalid lines are ignored.',
         'framing_comment' => 'May other websites show this page inside theirs? "Site default" uses the setting for the whole website.',

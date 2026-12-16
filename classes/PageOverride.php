@@ -8,7 +8,7 @@ use Mercator\SecurityHeaders\Models\Settings;
  */
 class PageOverride
 {
-    const KEYS = ['securityPreset', 'securityFraming', 'securityFramingSites', 'securityCsp'];
+    const KEYS = ['securityPreset', 'securityFraming', 'securityFramingSites', 'securityCsp', 'securityNoindex'];
 
     /**
      * Returns $new with every change the user is not allowed to make reverted to $old.
@@ -20,8 +20,8 @@ class PageOverride
         }
         $allowed = [
             'admins'  => [],
-            'presets' => ['securityPreset'],
-            'free'    => ['securityPreset', 'securityCsp'],
+            'presets' => ['securityPreset', 'securityNoindex'],
+            'free'    => ['securityPreset', 'securityCsp', 'securityNoindex'],
         ][$mode] ?? [];
 
         foreach (array_diff(self::KEYS, $allowed) as $key) {
@@ -53,6 +53,9 @@ class PageOverride
             "{$prefix}[securityPreset]" => $tab + [
                 'label' => $l . 'preset', 'comment' => $l . 'preset_comment', 'type' => 'dropdown',
                 'options' => ['' => $l . 'none'] + Settings::presetOptions(),
+            ],
+            "{$prefix}[securityNoindex]" => $tab + [
+                'label' => $l . 'noindex', 'comment' => $l . 'noindex_comment', 'type' => 'checkbox',
             ],
         ];
         if ($manager || $mode === 'free') {

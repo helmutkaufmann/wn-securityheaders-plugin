@@ -256,6 +256,21 @@ tabs:
                             action: show
                             field: access
                             condition: value[origins]
+        coop:
+            tab: mercator.securityheaders::lang.settings.tab_headers
+            label: Cross-Origin-Opener-Policy
+            comment: mercator.securityheaders::lang.settings.coop_comment
+            type: dropdown
+            options:
+                same-origin-allow-popups: mercator.securityheaders::lang.settings.coop_popups
+                same-origin: mercator.securityheaders::lang.settings.coop_strict
+                unsafe-none: mercator.securityheaders::lang.settings.coop_off
+        backend_headers:
+            tab: mercator.securityheaders::lang.settings.tab_headers
+            label: mercator.securityheaders::lang.settings.backend_headers
+            comment: mercator.securityheaders::lang.settings.backend_headers_comment
+            type: switch
+            default: true
         _hsts:
             tab: mercator.securityheaders::lang.settings.tab_headers
             label: Strict-Transport-Security

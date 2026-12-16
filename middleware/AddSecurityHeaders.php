@@ -20,7 +20,9 @@ class AddSecurityHeaders
 
         $backend = trim((string) Config::get('cms.backendUri', 'backend'), '/');
         if ($backend !== '' && ($request->is($backend) || $request->is($backend . '/*'))) {
-            return $next($request);
+            $response = $next($request);
+            $this->applyBackend($response);
+            return $response;
         }
 
         $this->shareNonce($context);
@@ -54,6 +56,31 @@ class AddSecurityHeaders
         }
     }
 
+    /**
+     * The backend gets only the headers that are safe there: no CSP, no Permissions-Policy.
+     */
+    protected function applyBackend($response): void
+    {
+        try {
+            if (!Settings::get('backend_headers', true)) {
+                return;
+            }
+            $h = $response->headers;
+            $headers = ['X-Content-Type-Options' => 'nosniff'];
+            $type = (string) $h->get('Content-Type');
+            if ($type === '' || stripos($type, 'text/html') !== false) {
+                $headers += ['X-Frame-Options' => 'SAMEORIGIN', 'Referrer-Policy' => 'strict-origin-when-cross-origin'];
+            }
+            foreach ($headers as $name => $value) {
+                if (!$h->has($name)) {
+                    $h->set($name, $value);
+                }
+            }
+        } catch (Throwable $e) {
+            Log::warning('Mercator.SecurityHeaders: ' . $e->getMessage());
+        }
+    }
+
     protected function apply($response, Context $context): void
     {
         $h = $response->headers;
@@ -77,6 +104,14 @@ class AddSecurityHeaders
         $set('Permissions-Policy', Permissions::header(fn ($key, $default) => Settings::get($key, $default)));
 
         $page = $context->page;
+
+        $coop = Settings::get('coop', 'same-origin-allow-popups');
+        if (in_array($coop, ['same-origin-allow-popups', 'same-origin'], true)) {
+            $set('Cross-Origin-Opener-Policy', $coop);
+        }
+        if (!empty($page['securityNoindex'])) {
+            $set('X-Robots-Tag', 'noindex, nofollow');
+        }
         [$xfo, $ancestors] = !empty($page['securityFraming'])
             ? Framing::resolve($page['securityFraming'], $page['securityFramingSites'] ?? null)
             : Framing::resolve(Settings::get('framing', 'sameorigin'), Settings::get('framing_sites'));

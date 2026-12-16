@@ -1,6 +1,12 @@
 <?php return [
     'plugin' => ['name' => 'Sicherheits-Header', 'description' => 'HTTP-Sicherheits-Header und Content Security Policy', 'permission' => 'Sicherheits-Header verwalten'],
     'settings' => [
+        'coop_popups' => 'Ein, Popups erlaubt (empfohlen)',
+        'coop_strict' => 'Strikt, auch Popups trennen',
+        'coop_off' => 'Aus',
+        'coop_comment' => 'Verhindert, dass eine andere Website in das Browserfenster deiner Website greift, wenn eine die andere geöffnet hat. Die Empfehlung beibehalten. «Strikt» kann Logins oder Zahlungen stören, die in einem Popup öffnen.',
+        'backend_headers' => 'Backend schützen',
+        'backend_headers_comment' => 'Ergänzt deinen Administrationsbereich um die grundlegenden Header, vor allem damit keine andere Website ihn einbetten und dich angemeldet zu einem Klick verleiten kann. Eingeschaltet lassen.',
         'services_comment' => 'Verwendet deine Website einen dieser Dienste? Dann anhaken, sonst blockiert ihn der Browser, sobald du erzwingst. Nicht sicher? Leer lassen und nach ein paar Tagen unter «CSP-Verstösse» nachsehen.',
         'own_services_comment' => 'Für Werkzeuge, die du selbst betreibst, z. B. Matomo oder Umami. Nur die Adresse des Servers eingeben, eine pro Zeile, z. B. analytics.example.com. Er darf dann Skripte und Bilder liefern und Daten empfangen.',
         'csp_mode_comment' => 'Die Content Security Policy sagt dem Browser, was deine Website laden darf. Beginne mit «Nur melden»: Nichts wird blockiert, aber du siehst, was blockiert würde. Wechsle zu «Erzwingen», wenn die Liste nichts mehr zeigt, was du brauchst.',
@@ -29,6 +35,8 @@
         'hsts_comment' => 'Nur Anzeige. HSTS wird auf dem Webserver konfiguriert; dieses Plugin setzt es nie.',
     ],
     'page' => [
+        'noindex' => 'Vor Suchmaschinen verbergen',
+        'noindex_comment' => 'Bittet Google und andere, diese Seite nicht aufzulisten, z. B. eine Galerie, die du nur per Link teilst. Das schützt die Seite nicht: Wer die Adresse kennt, kann sie öffnen.',
         'preset_comment' => 'Zeigt diese Seite etwas von einem anderen Dienst, z. B. ein Video oder eine Karte? Dann hier wählen. Gilt nur für diese Seite.',
         'csp_comment' => 'Bleibt meist leer. Erlaubt eine weitere Adresse nur auf dieser Seite. Eine Regel pro Zeile, z. B. frame-src https://www.youtube.com. Ungültige Zeilen werden ignoriert.',
         'framing_comment' => 'Dürfen andere Websites diese Seite bei sich anzeigen? «Standard der Website» verwendet die Einstellung für die ganze Website.',

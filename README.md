@@ -16,7 +16,7 @@ A browser trusts everything a page tells it to do, unless the server says otherw
 
 ## What it does
 
-- Adds the headers to frontend responses. The backend is excluded (the path is read from `cms.backendUri`).
+- Adds the headers to frontend responses. The backend (path read from `cms.backendUri`) gets only `X-Frame-Options`, `X-Content-Type-Options` and `Referrer-Policy`, and no CSP.
 - Generates a random nonce per request and can add it to the `<script>` tags in your Twig templates automatically.
 - Runs the CSP in **Report only** mode first and logs what *would* be blocked, with an "Allow this source" action.
 - Allows per-page exceptions, controlled by a permission.
@@ -80,6 +80,18 @@ Free-form, one directive per line, for example `frame-src https://player.example
 ### Embedding in frames
 
 Never, this site only *(default)*, this site and its subdomains (domain taken from `APP_URL`), a list of sites, or any site.
+
+### Cross-Origin-Opener-Policy
+
+On with popups allowed *(default)*, strict (`same-origin`), or off. Strict can break logins or payments that open in a popup.
+
+### Protect the backend *(default: on)*
+
+Adds `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff` and `Referrer-Policy` to backend responses.
+
+### Hide from search engines *(per page, default: off)*
+
+A checkbox on a page's **Security** tab. Sends `X-Robots-Tag: noindex, nofollow`. It does not restrict access to the page.
 
 ### Permissions
 

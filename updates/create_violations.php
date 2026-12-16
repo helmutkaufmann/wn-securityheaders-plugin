@@ -7,6 +7,11 @@ class CreateViolations extends Migration
 {
     public function up()
     {
+        // Installs from before the versioning was restarted at 00.10.00 already have the table
+        if (Schema::hasTable('mercator_securityheaders_violations')) {
+            return;
+        }
+
         Schema::create('mercator_securityheaders_violations', function ($table) {
             $table->increments('id');
             $table->string('hash', 64)->unique();

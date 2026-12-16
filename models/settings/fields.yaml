@@ -1,0 +1,237 @@
+tabs:
+    fields:
+        services:
+            tab: mercator.securityheaders::lang.settings.tab_csp
+            label: mercator.securityheaders::lang.settings.services
+            comment: mercator.securityheaders::lang.settings.services_comment
+            type: checkboxlist
+            quickselect: false
+        own_services:
+            tab: mercator.securityheaders::lang.settings.tab_csp
+            label: mercator.securityheaders::lang.settings.own_services
+            comment: mercator.securityheaders::lang.settings.own_services_comment
+            type: textarea
+            size: tiny
+        csp_mode:
+            tab: mercator.securityheaders::lang.settings.tab_csp
+            label: mercator.securityheaders::lang.settings.csp_mode
+            comment: mercator.securityheaders::lang.settings.csp_mode_comment
+            type: balloon-selector
+            options:
+                'off': mercator.securityheaders::lang.settings.csp_off
+                report: mercator.securityheaders::lang.settings.csp_report
+                enforce: mercator.securityheaders::lang.settings.csp_enforce
+        script_mode:
+            tab: mercator.securityheaders::lang.settings.tab_csp
+            label: mercator.securityheaders::lang.settings.script_mode
+            comment: mercator.securityheaders::lang.settings.script_mode_comment
+            type: radio
+            default: auto
+            options:
+                compatible: mercator.securityheaders::lang.settings.script_compatible
+                auto: mercator.securityheaders::lang.settings.script_auto
+                manual: mercator.securityheaders::lang.settings.script_manual
+        allow_event_handlers:
+            tab: mercator.securityheaders::lang.settings.tab_csp
+            label: mercator.securityheaders::lang.settings.allow_event_handlers
+            comment: mercator.securityheaders::lang.settings.allow_event_handlers_comment
+            type: switch
+        allow_eval:
+            tab: mercator.securityheaders::lang.settings.tab_csp
+            label: mercator.securityheaders::lang.settings.allow_eval
+            comment: mercator.securityheaders::lang.settings.allow_eval_comment
+            type: switch
+        extra_sources:
+            tab: mercator.securityheaders::lang.settings.tab_csp
+            label: mercator.securityheaders::lang.settings.extra_sources
+            comment: mercator.securityheaders::lang.settings.extra_sources_comment
+            type: textarea
+        editor_mode:
+            tab: mercator.securityheaders::lang.settings.tab_pages
+            label: mercator.securityheaders::lang.settings.editor_mode
+            comment: mercator.securityheaders::lang.settings.editor_mode_comment
+            type: radio
+            options:
+                presets: mercator.securityheaders::lang.settings.editor_presets
+                admins: mercator.securityheaders::lang.settings.editor_admins
+                free: mercator.securityheaders::lang.settings.editor_free
+        presets:
+            tab: mercator.securityheaders::lang.settings.tab_pages
+            label: mercator.securityheaders::lang.settings.presets
+            type: repeater
+            form:
+                fields:
+                    name:
+                        label: mercator.securityheaders::lang.settings.preset_name
+                    rules:
+                        label: mercator.securityheaders::lang.settings.preset_rules
+                        type: textarea
+                        size: tiny
+        nosniff:
+            tab: mercator.securityheaders::lang.settings.tab_headers
+            label: X-Content-Type-Options
+            comment: mercator.securityheaders::lang.settings.nosniff_comment
+            type: switch
+        framing:
+            tab: mercator.securityheaders::lang.settings.tab_headers
+            label: mercator.securityheaders::lang.settings.framing
+            type: dropdown
+            options:
+                sameorigin: mercator.securityheaders::lang.page.framing_sameorigin
+                deny: mercator.securityheaders::lang.page.framing_deny
+                subdomains: mercator.securityheaders::lang.page.framing_subdomains
+                list: mercator.securityheaders::lang.page.framing_list
+                any: mercator.securityheaders::lang.page.framing_any
+        framing_sites:
+            tab: mercator.securityheaders::lang.settings.tab_headers
+            label: mercator.securityheaders::lang.page.framing_sites
+            comment: mercator.securityheaders::lang.page.framing_sites_comment
+            type: textarea
+            size: tiny
+            trigger:
+                action: show
+                field: framing
+                condition: value[list]
+        referrer_policy:
+            tab: mercator.securityheaders::lang.settings.tab_headers
+            label: Referrer-Policy
+            type: dropdown
+            options:
+                strict-origin-when-cross-origin: strict-origin-when-cross-origin
+                same-origin: same-origin
+                strict-origin: strict-origin
+                no-referrer: no-referrer
+        perm_camera:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_camera
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_geolocation:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_geolocation
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_microphone:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_microphone
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_payment:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_payment
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_usb:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_usb
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_serial:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_serial
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_bluetooth:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_bluetooth
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_midi:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_midi
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_fullscreen:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_fullscreen
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_autoplay:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_autoplay
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_picture_in_picture:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_picture_in_picture
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_publickey_credentials_get:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_publickey_credentials_get
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_publickey_credentials_create:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_publickey_credentials_create
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_accelerometer:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_accelerometer
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_gyroscope:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_gyroscope
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_magnetometer:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_magnetometer
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_display_capture:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.perm_display_capture
+            type: dropdown
+            span: storm
+            cssClass: col-xs-4
+        perm_custom:
+            tab: mercator.securityheaders::lang.permissions.tab
+            label: mercator.securityheaders::lang.permissions.custom
+            comment: mercator.securityheaders::lang.permissions.custom_comment
+            type: repeater
+            prompt: mercator.securityheaders::lang.permissions.custom_add
+            form:
+                fields:
+                    feature:
+                        label: mercator.securityheaders::lang.permissions.custom_feature
+                        placeholder: xr-spatial-tracking
+                    access:
+                        label: mercator.securityheaders::lang.permissions.custom_access
+                        type: dropdown
+                        options:
+                            block: mercator.securityheaders::lang.permissions.access_block
+                            self: mercator.securityheaders::lang.permissions.access_self
+                            origins: mercator.securityheaders::lang.permissions.access_origins
+                            all: mercator.securityheaders::lang.permissions.access_all
+                    origins:
+                        label: mercator.securityheaders::lang.permissions.custom_origins
+                        type: textarea
+                        size: tiny
+                        trigger:
+                            action: show
+                            field: access
+                            condition: value[origins]
+        _hsts:
+            tab: mercator.securityheaders::lang.settings.tab_headers
+            label: Strict-Transport-Security
+            type: partial
+            path: $/mercator/securityheaders/models/settings/_hsts.php

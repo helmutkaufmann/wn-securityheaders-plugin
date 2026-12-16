@@ -62,7 +62,7 @@ class PageOverride
         }
         if ($manager) {
             $fields["{$prefix}[securityFraming]"] = $tab + [
-                'label' => $l . 'framing', 'type' => 'dropdown',
+                'label' => $l . 'framing', 'comment' => $l . 'framing_comment', 'type' => 'dropdown',
                 'options' => [
                     '' => $l . 'framing_default', 'deny' => $l . 'framing_deny',
                     'sameorigin' => $l . 'framing_sameorigin', 'subdomains' => $l . 'framing_subdomains',

@@ -25,6 +25,7 @@ class Violations extends Controller
     public function index()
     {
         $this->pageTitle = 'mercator.securityheaders::lang.violations.title';
+        $this->addCss('/plugins/mercator/securityheaders/assets/css/violations.css');
         ReportCollector::prune();
         $this->vars['rows'] = Violation::orderByDesc('hits')->limit(300)->get();
     }

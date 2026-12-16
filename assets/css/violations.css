@@ -1,0 +1,18 @@
+.sh-violations { padding: 25px; max-width: 1200px; }
+.sh-violations .sh-intro { display: flex; gap: 10px; align-items: baseline; margin-bottom: 20px; padding: 12px 16px; background: #fff; border: 1px solid #e3e7ea; border-left: 3px solid #f0ad4e; border-radius: 4px; color: #536061; }
+.sh-violations .sh-card { background: #fff; border: 1px solid #e3e7ea; border-radius: 6px; overflow-x: auto; }
+.sh-violations table { width: 100%; border-collapse: collapse; }
+.sh-violations th, .sh-violations td { padding: 12px 16px; text-align: left; vertical-align: middle; border: 0; background: none; }
+.sh-violations th { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8a979a; background: #f7f9fa; border-bottom: 1px solid #e3e7ea; white-space: nowrap; }
+.sh-violations tbody tr + tr td { border-top: 1px solid #eef1f3; }
+.sh-violations tbody tr:hover td { background: #fafbfc; }
+.sh-violations .sh-source { font-weight: 600; color: #2b3e50; overflow-wrap: anywhere; }
+.sh-violations .sh-what { margin-top: 2px; font-size: 12px; color: #7e8c8d; }
+.sh-violations .sh-directive { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 3px; background: #eef2f5; color: #536061; font: 11px Menlo, Consolas, monospace; }
+.sh-violations .sh-num { text-align: right; font-variant-numeric: tabular-nums; }
+.sh-violations .sh-nowrap { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sh-violations .sh-action { text-align: right; min-width: 150px; }
+.sh-violations .sh-hint { font-size: 12px; color: #7e8c8d; }
+.sh-violations .sh-footer { margin-top: 20px; }
+.sh-violations .sh-empty { padding: 50px; text-align: center; color: #8a979a; }
+.sh-violations .sh-empty i { display: block; margin-bottom: 10px; font-size: 32px; color: #8cc152; }

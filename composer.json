@@ -1,0 +1,28 @@
+{
+    "name": "mercator/wn-securityheaders-plugin",
+    "type": "winter-plugin",
+    "description": "HTTP security headers and Content Security Policy for Winter CMS",
+    "homepage": "https://github.com/helmutkaufmann/wn-securityheaders-plugin",
+    "keywords": ["winter cms", "winter", "plugin", "security headers", "csp", "content security policy", "permissions policy"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Helmut Kaufmann",
+            "email": "software@mercator.li",
+            "role": "Original Author"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/helmutkaufmann/wn-securityheaders-plugin/issues",
+        "source": "https://github.com/helmutkaufmann/wn-securityheaders-plugin"
+    },
+    "require": {
+        "php": ">=8.2",
+        "composer/installers": "~1.0 || ~2.0"
+    },
+    "extra": {
+        "installer-name": "securityheaders"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

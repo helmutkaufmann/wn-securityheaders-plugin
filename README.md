@@ -25,7 +25,19 @@ A browser trusts everything a page tells it to do, unless the server says otherw
 
 ## Installation
 
-1. Copy the plugin to `plugins/mercator/securityheaders`.
+1. Install with Composer, from the root of your Winter project:
+
+   ```bash
+   composer require mercator/wn-securityheaders-plugin
+   ```
+
+   As long as the package is not on Packagist, register the repository first:
+
+   ```bash
+   composer config repositories.securityheaders vcs https://github.com/helmutkaufmann/wn-securityheaders-plugin
+   ```
+
+   Alternatively, copy the plugin manually to `plugins/mercator/securityheaders`.
 2. Run `php artisan winter:up`.
 3. Give the relevant administrators the permission **Manage security headers**.
 4. Open **Settings > Security Headers**.

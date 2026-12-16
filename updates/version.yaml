@@ -1,12 +1,3 @@
-1.0.0:
-    - "Security headers, CSP with nonces, violation log, per-page overrides."
+"00.10.00":
+    - "Security headers for Winter CMS: CSP with nonces, violation log, per-page overrides, framing, Permissions-Policy and more."
     - create_violations.php
-1.1.0: "Inline script modes: compatible, strict automatic (nonces added at Twig compile time), strict manual."
-1.2.0: "Services: allow known third-party services and own hosts in one place."
-1.3.0: "Framing by subdomains or allowed sites; per-feature Permissions-Policy settings."
-1.4.0: "Switches for inline event handlers and Winter AJAX callbacks."
-1.5.0: "Publishes the nonce through Laravel's Vite::cspNonce()."
-1.5.1: "Show the services list in three columns."
-1.5.2: "Use Laravel's Vite helper as the single source of the nonce; adopt a nonce that is already set."
-1.5.3: "Explanations for all options; redesigned CSP violations page."
-00.10.00: "Basic headers for the backend, Cross-Origin-Opener-Policy, per-page hide from search engines."

@@ -142,6 +142,8 @@ echo '<script nonce="' . e($nonce) . '">/* ... */</script>';
 
 The `use` statement is required: Winter has no short `Vite` alias.
 
+**Read the nonce, don't set it.** There is one nonce per request. If something has already called `Vite::useCspNonce()`, this plugin adopts that value for its header and templates, but a nonce changed while the page is rendering breaks the scripts rendered before the change. Also avoid running a second plugin that sends its own CSP header: a browser enforces both.
+
 `Vite::cspNonce()` returns `null` when the plugin is not installed, when CSP mode is Off, in Compatible mode, and in the backend. Asset tags rendered by Laravel's Vite helper receive the nonce automatically.
 
 ### Blade

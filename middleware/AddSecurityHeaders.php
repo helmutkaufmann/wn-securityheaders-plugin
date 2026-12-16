@@ -2,7 +2,6 @@
 
 use Closure;
 use Config;
-use Illuminate\Support\Facades\Vite;
 use Log;
 use Mercator\SecurityHeaders\Classes\Context;
 use Mercator\SecurityHeaders\Classes\Framing;
@@ -26,14 +25,19 @@ class AddSecurityHeaders
 
         $this->shareNonce($context);
 
-        $response = $next($request);
-
         try {
-            $this->apply($response, $context);
-        } catch (Throwable $e) {
-            Log::warning('Mercator.SecurityHeaders: ' . $e->getMessage());
+            $response = $next($request);
+
+            try {
+                // Built after rendering, so the header carries the nonce the page actually used
+                $this->apply($response, $context);
+            } catch (Throwable $e) {
+                Log::warning('Mercator.SecurityHeaders: ' . $e->getMessage());
+            }
+            return $response;
+        } finally {
+            $context->release();
         }
-        return $response;
     }
 
     /**
@@ -43,7 +47,7 @@ class AddSecurityHeaders
     {
         try {
             if (Settings::get('csp_mode', 'report') !== 'off' && Settings::get('script_mode', 'auto') !== 'compatible') {
-                Vite::useCspNonce($context->nonce());
+                $context->share();
             }
         } catch (Throwable $e) {
             Log::warning('Mercator.SecurityHeaders: ' . $e->getMessage());

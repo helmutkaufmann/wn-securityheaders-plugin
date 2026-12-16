@@ -7,3 +7,4 @@
 1.4.0: "Switches for inline event handlers and Winter AJAX callbacks."
 1.5.0: "Publishes the nonce through Laravel's Vite::cspNonce()."
 1.5.1: "Show the services list in three columns."
+1.5.2: "Use Laravel's Vite helper as the single source of the nonce; adopt a nonce that is already set."

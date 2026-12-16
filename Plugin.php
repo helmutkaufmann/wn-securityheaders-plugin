@@ -46,7 +46,13 @@ class Plugin extends PluginBase
         $this->app[Kernel::class]->pushMiddleware(AddSecurityHeaders::class);
 
         Event::listen('cms.page.beforeDisplay', function ($controller) {
-            $controller->vars['cspNonce'] = app(Context::class)->nonce();
+            // Resolved when printed, not now: a component may still set the nonce
+            $controller->vars['cspNonce'] = new class implements \Stringable {
+                public function __toString(): string
+                {
+                    return app(Context::class)->nonce();
+                }
+            };
         });
 
         Event::listen('cms.page.init', function ($controller, $page) {

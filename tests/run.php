@@ -181,5 +181,36 @@ ok($run()[0] === null, 'CSP off: no Vite nonce');
 S::set('csp_mode', 'report');
 config(['cms.backendUri' => 'somewhere-else']);
 ok($run('/somewhere-else/cms')[0] === null, 'backend: no Vite nonce');
+echo "--- Vite as the single source\n";
+S::set('csp_mode', 'report'); S::set('script_mode', 'auto');
+$request = function (callable $during) {
+    $h = (new M)->handle(Request::create('/'), function () use ($during) {
+        $during();
+        return response('x', 200, ['Content-Type' => 'text/html']);
+    })->headers;
+    return (string) $h->get('Content-Security-Policy-Report-Only');
+};
+app()->forgetInstance(Illuminate\Foundation\Vite::class);
+Vite::clearResolvedInstances();
+Vite::useCspNonce('SetBefore123');
+$seen = $attr = null;
+$p = $request(function () use (&$seen, &$attr) { $seen = Vite::cspNonce(); $attr = Context::autoAttribute(); });
+ok($seen === 'SetBefore123', 'nonce set before the request is adopted');
+ok($attr === ' nonce="SetBefore123"', 'template scripts get the adopted nonce');
+ok(str_contains($p, "'nonce-SetBefore123'"), 'header announces the adopted nonce');
+ok(Vite::cspNonce() === null, 'nonce is cleared when the request ends');
+$attr = null;
+$p = $request(function () use (&$attr) { Vite::useCspNonce('SetAfter456'); $attr = Context::autoAttribute(); });
+ok($attr === ' nonce="SetAfter456"', 'nonce set later, before rendering, is used by templates');
+ok(str_contains($p, "'nonce-SetAfter456'"), 'header announces the nonce set later');
+$a = $b = null;
+$request(function () use (&$a) { $a = Vite::cspNonce(); });
+$request(function () use (&$b) { $b = Vite::cspNonce(); });
+ok($a && $b && $a !== $b, 'no carry-over: two requests get two nonces');
+Vite::useCspNonce('bad"; script-src *');
+$p = $request(function () {});
+ok(!str_contains($p, 'script-src *') && str_contains($p, "'nonce-"), 'an invalid nonce is replaced');
+try { $request(function () { throw new RuntimeException('boom'); }); } catch (RuntimeException $e) {}
+ok(Vite::cspNonce() === null, 'nonce is cleared when the request throws');
 echo $failed ? "\n$failed FAILED\n" : "\nAll tests passed\n";
 exit($failed ? 1 : 0);
